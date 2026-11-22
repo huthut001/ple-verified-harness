@@ -881,7 +881,7 @@ class Agent:
   async def _run_loop(self, stop_at_left_sec: float, max_steps: int = 90) -> str:
     nudges, head, step_count = 0, "", 0
     recent_writes: list[str] = []
-    base_effort = EFFORT
+    base_effort = dict(self.effort) if isinstance(self.effort, dict) else self.effort
     start_left = self.session.time_left()
     nudge45_sent, nudge75_sent = False, False
     while True:
@@ -902,7 +902,7 @@ class Agent:
           self.messages.append({"role": "user", "content": "[Time check: 75 min elapsed. Wrap up optimization, verify all hard constraints pass, and provide your final summary.]"})
       # Adaptive reasoning effort: medium for initial triage (<=8 steps), full effort for design/verify/fix
       if not getattr(self, "read_only_mode", False) and step_count <= 8 and self.effort is not None:
-        self.effort = "medium"
+        self.effort = {"reasoning_effort": "medium"}
       elif self.effort is not None:
         self.effort = base_effort
       try:
