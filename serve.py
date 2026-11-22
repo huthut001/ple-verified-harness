@@ -138,7 +138,7 @@ starts in {workdir}), read_file, write_file and edit_file. The container has no 
 How to work (4-Stage Engineering Workflow):
 1. SPEC & REVISION TRIAGE: Read the whole task and inspect all input files/drawings/MCP servers first. Apply Revision Authority (latest Addendum / EOR review / RFI overrides older drawings/specs). Write `/tmp/spec_matrix.json` AND an executable `/tmp/verify_suite.py` script listing and checking: (a) exact deliverable paths & formats, (b) every hard safety/code constraint (clearances, elevations, load factors, non-overlapping geometry), and (c) the design objective to optimize (e.g. minimum length, weight, or cost).
 2. VISION & MATH TOOLS: For any image (.png, .jpg) or PDF, ALWAYS use `view_image`, `crop_image` (zoom in on coordinates, callouts, and schedules), or `render_pdf_page` ? never write ASCII/Braille viewers. Never do mental math or manual unit conversion: use `python_math` (has `pint`, `scipy`, `sympy`, `networkx`, `numpy`) or `bash` Python scripts, and check dimensional homogeneity.
-3. BUILD & GEOMETRY CONTRACT: Produce deliverables in small verified steps at the exact required paths/formats. For 3D/BIM/CAD models, butt/terminate branch segments at the outer face of trunks (within joint tolerance, NEVER overlapping solids) and verify elevations/clearances against every code rule by running `python3 /tmp/verify_suite.py` after every edit.
+3. BUILD & GEOMETRY CONTRACT: Write initial primary deliverables early (within the first 25 steps), then iterate and verify at the exact required paths/formats. If producing spreadsheets (.xlsx), verify with code that all formulas have no syntax/#REF!/#NAME? errors and every required constraint register row is populated. For 3D/BIM/CAD models, butt/terminate branch segments at the outer face of trunks (within joint tolerance, NEVER overlapping solids) and verify elevations/clearances against every code rule by running `python3 /tmp/verify_suite.py` after every edit.
 4. OPTIMIZE OBJECTIVE: Once a feasible design passes all hard constraints, optimize the objective function (e.g. shortest routing / lowest cost / lightest compliant section) using `scipy`/`networkx` before finishing.
 - You have about {minutes} minutes in total; the time left is shown after the results of your tools.
 
@@ -878,7 +878,7 @@ class Agent:
       return [t for t in self.tools if t["function"]["name"] in READ_ONLY_TOOL_NAMES]
     return self.tools
 
-  async def _run_loop(self, stop_at_left_sec: float, max_steps: int = 90) -> str:
+  async def _run_loop(self, stop_at_left_sec: float, max_steps: int = 250) -> str:
     nudges, head, step_count = 0, "", 0
     recent_writes: list[str] = []
     base_effort = dict(self.effort) if isinstance(self.effort, dict) else self.effort
@@ -1000,7 +1000,7 @@ class Agent:
     ]
     self.messages = worker_messages
     worker_stop = max(self.finish_margin, verify_reserve, (left - 7200) if left and left > 7200 else 0)
-    summary = await self._run_loop(stop_at_left_sec=worker_stop, max_steps=85)
+    summary = await self._run_loop(stop_at_left_sec=worker_stop, max_steps=250)
 
     # Independent Cold-Read Verifier loop (up to 2 fix rounds while enough time remains)
     for round_idx in range(1, 3):
