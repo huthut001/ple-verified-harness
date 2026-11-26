@@ -1677,6 +1677,7 @@ class Agent:
         TypeError,
         ValueError,
         RuntimeError,
+        OSError,
     ) as exc:
       return f"error: {type(exc).__name__}: {exc}"
 
