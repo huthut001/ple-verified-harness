@@ -1828,7 +1828,7 @@ class Agent:
     if scale < 1.0:
       img = img.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.Resampling.LANCZOS)
     buf = io.BytesIO()
-    img.save(buf, format="PNG", optimize=True)
+    img.save(buf, format="PNG")
     b64 = base64.b64encode(buf.getvalue()).decode("ascii")
     self.pending_images.append((f"{label} (orig {w}x{h}, shown {img.size[0]}x{img.size[1]})", b64))
     return f"Loaded {label}: original {w}x{h} px, displayed at {img.size[0]}x{img.size[1]} px. Image attached below."
