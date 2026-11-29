@@ -885,6 +885,10 @@ class Agent:
     base_effort = dict(self.effort) if isinstance(self.effort, dict) else self.effort
     start_left = self.session.time_left()
     nudge45_sent, nudge75_sent = False, False
+    consecutive_bash = 0
+    used_vision = False
+    vision_nudge_sent = False
+    saw_visual_files = False
     while True:
       step_count += 1
       left = self.session.time_left()
@@ -940,6 +944,12 @@ class Agent:
         continue
       nudges, head = 0, ""
       for call, args in zip(reply.calls.values(), arguments):
+        if call["name"] in ("view_image", "crop_image", "render_pdf_page"):
+          used_vision = True
+        if call["name"] == "bash":
+          consecutive_bash += 1
+        elif call["name"] in ("write_file", "edit_file"):
+          consecutive_bash = 0
         if not getattr(self, "read_only_mode", False) and call["name"] in ("write_file", "edit_file") and isinstance(args, dict):
           recent_writes.append(str(args.get("path", "")))
           if len(recent_writes) > 8:
@@ -952,9 +962,33 @@ class Agent:
               if isinstance(args, dict)
               else args
           )
+        if isinstance(result, str) and any(ext in result.lower() for ext in (".png", ".jpg", ".jpeg", ".pdf")):
+          saw_visual_files = True
         if reply.finish == "length" and isinstance(args, str):
           result += f" Your reply hit the {self.max_output}-token output limit; write large files in parts."
         self.messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
+      if not getattr(self, "read_only_mode", False):
+        if saw_visual_files and not used_vision and not vision_nudge_sent and step_count >= 5:
+          vision_nudge_sent = True
+          self.messages.append({
+              "role": "user",
+              "content": (
+                  "[Harness tip: Drawings/PDFs (.png/.pdf) were detected in the workspace."
+                  " Call view_image or render_pdf_page to inspect them visually before"
+                  " guessing coordinates or writing your solution.]"
+              ),
+          })
+        if consecutive_bash == 20:
+          self.messages.append({
+              "role": "user",
+              "content": (
+                  "[Loop check: 20 consecutive bash calls without writing/editing files."
+                  " Stop repeating commands, write/update your deliverables with write_file,"
+                  " and verify them.]"
+              ),
+          })
+        elif consecutive_bash >= 35:
+          return await self.finish("Stopped repeated bash loop after 35 consecutive commands without file writes.")
       left = self.session.time_left()
       if left is not None:
         self.messages[-1]["content"] += f"\n[{int(left // 60)} minutes left]"
