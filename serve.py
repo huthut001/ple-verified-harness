@@ -1824,6 +1824,9 @@ class Agent:
     w, h = img.size
     if img.mode != "RGB":
       img = img.convert("RGB")
+    r0, g0, b0 = img.getpixel((0, 0))[:3]
+    if r0 == g0 == b0:
+      img.putpixel((0, 0), (r0 - 1 if r0 > 0 else 1, g0, b0))
     scale = min(1.0, max_dim / max(w, h)) if max(w, h) > max_dim else 1.0
     if scale < 1.0:
       img = img.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.Resampling.LANCZOS)
