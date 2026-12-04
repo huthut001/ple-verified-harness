@@ -1,0 +1,54 @@
+THELBRIDGE PROJECT MANAGEMENT SERVICES
+500 South High Street, Suite 720, Columbus, OH 43215  |  (614) 555-0125  |  thelbridgepm.com
+MATERIALS ACCEPTANCE RECORD
+
+To: Rowan Bay Constructors, Inc.
+From: Thelbridge Project Management Services
+Date: 07/15/2026
+Subject: Acceptance Determination - Block A Slab-on-Grade Fill Compaction (Lift 6)
+
+1.  PURPOSE
+This record closes Verification Register Item 054 for Birchwood Village Expansion, Package A. It determines the acceptance of the slab-on-grade structural fill (Lift 6) placed on 07/08/2026.
+
+2.  DOCUMENTS REVIEWED
+- Fill_Placement_Records_BlockA_SlabOnGrade.xlsx (dated 07/08/2026)
+- Field_Density_Report_SF-26-0708.pdf (issued 07/09/2026)
+- Spec_312000_Earth_Moving_Rev3.pdf (issued 03/06/2026)
+- Proctor_D1557_PackageA_Structural_Fill.pdf (Reference: VMT-25-0918-P04)
+
+3.  BASIS OF REVIEW
+Governing Specification: Section 31 20 00, Article 3.4.B.
+Acceptance Criteria:
+- Dry Density: Minimum 95% of the maximum dry density determined by ASTM D1557 Method C.
+- Moisture Content: Within -1% to +2% of the optimum moisture content determined by ASTM D1557 Method C.
+
+The applicable laboratory reference for this fill is Vantree Materials Testing Report VMT-25-0918-P04 (ASTM D1557 Method C), which establishes:
+- Maximum Dry Density (γd,max): 128.4 pcf
+- Optimum Moisture Content (wopt): 9.2%
+
+4.  FINDINGS
+1. Incorrect Reference Proctor: Field Density Report SF-26-0708 utilized an ASTM D698 Method A Proctor (γd,max = 118.6 pcf, wopt = 12.1%) instead of the required ASTM D1557 Method C Proctor (γd,max = 128.4 pcf, wopt = 9.2%) as mandated by Specification Section 31 20 00, Article 1.5.C and 2.1.D.
+2. Non-Compliance (Moisture): When recalculated against the correct ASTM D1557 Method C reference (9.2% wopt), the following moisture deviations were observed:
+   - FD-14: 6.1% (Dev: -3.1%) -> FAIL
+   - FD-15: 9.8% (Dev: +0.6%) -> PASS
+   - FD-16: 10.4% (Dev: +1.2%) -> PASS
+   - FD-17: 5.8% (Dev: -3.4%) -> FAIL
+3. Non-Compliance (Density): While all tests passed against the incorrect D698 reference, testing against the correct D1557 reference results in:
+   - FD-14: 97.2% -> PASS
+   - FD-15: 96.2% -> PASS
+   - FD-16: 95.7% -> PASS
+   - FD-17: 98.2% -> PASS
+Note: Although density requirements were met, the moisture content failed for 50% of the tested locations (FD-14 and FD-17). Per Article 3.4.B, both density and moisture must be satisfied.
+
+5.  CONCLUSION AND RECOMMENDATION
+DETERMINATION: REJECTED
+
+The Lift 6 fill is not accepted due to moisture content non-compliance (FD-14 and FD-17) when measured against the governing ASTM D1557 Method C reference. 
+
+Required Action: 
+The Contractor must rework the affected areas of Lift 6 (per Article 3.4.C) by scarifying, moisture-conditioning, and recompacting the material to bring it within the specified moisture range (-1% to +2% of 9.2%). Following rework, the Laboratory must perform retesting. No subsequent lifts or construction (capillary break or slab-on-grade) may proceed until this lift is retested and formally accepted.
+
+[Signature]
+Name: [Engineer Name]
+Title: Thelbridge Project Management Services - Owner's Representative
+Date: 07/15/2026

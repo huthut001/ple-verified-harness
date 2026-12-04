@@ -1,0 +1,10 @@
+{
+  "id": 47,
+  "project_id": 3,
+  "subject": "Halbray Field Solar Site 3 (PXA-2024-0002) - Final AHJ Inspection Confirmation Required for Backfeed",
+  "description": "Halbray Community Solar LP must provide written confirmation of the successful final electrical inspection from Kelloway Township (Permit EP-25-0418) before backfeed can be scheduled. AHJ inspection is currently booked for 07/24/2025.",
+  "status": "New",
+  "type": "Task",
+  "priority": "Normal",
+  "created_at": "2026-12-04T06:17:13.870Z"
+}

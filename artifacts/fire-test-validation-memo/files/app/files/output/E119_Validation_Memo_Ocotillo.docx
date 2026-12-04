@@ -1,0 +1,48 @@
+MEMORANDUM
+
+TO: Trevor Buckhalter, Ocotillo Additive Structures
+FROM: Gordon Selby, The CFDME
+DATE: 10/10/2025
+SUBJECT: E119 Companion Simulation Validation - Phase 1 Draft Review
+
+1. Validation Results
+
+The E119 companion simulation (OAS-WUI-01_revC) has been evaluated against the Red Butte test report (RBFMT-25-0918). The assembly in the simulation matches the certified assembly (50 mm leaves, 205 mm cavity, 305 mm total thickness, 9-gauge ties at 600 mm o.c.). The governing criterion is the single-point temperature rise of 181 degC, which is reached at 118 min in both the test and the simulation.
+
+The prediction in the Section 7 stub (131 min) does not stand, as the simulation results indicate 118 min.
+
+Experimental value adopted: 118 min (Certified Test Result).
+Disposition on Bianca's figure (129 min): Unsubstantiated; based on post-test calibration not validated by the test report.
+Error: 0 min
+Acceptance Criterion: 120 min (for 2-hour rating)
+Uncertainty: 2 min (estimated based on thermocouple sensor tolerance)
+The error of 0 min is well within both the acceptance criterion and the model uncertainty.
+
+The largest prediction that would have cleared the 2-hour rating criterion is 120 min.
+
+2. Comparative Analysis
+
+Test separation between criteria: 45 min (163 min - 118 min)
+Run separation between criteria: 38 min (156 min - 118 min)
+The convergence of these separations (within 7 min) suggests high model fidelity in thermal progression.
+
+Test governing point gap above mean: 85 degC (181 degC - 96 degC)
+Run governing point gap above mean: 86 degC (181.6 degC - 95.6 degC)
+The similarity in these gaps (within 1 degC) indicates the model accurately captures local thermal bridges (TC-6).
+
+The results confirm the model is accurate for current assembly configurations. Rework is not required for the model itself. Any rework regarding assembly geometry belongs in the design documentation, not the CFD model.
+
+3. Wildfire Claim and Next Steps
+
+This exercise validates the E119 furnace performance but does not establish anything regarding Ocotillo's wildfire claim, as the E119 is a standardized furnace exposure and not a representative wildfire event. Closing this gap would require a direct comparison between simulated wildfire boundary conditions and field observations, which must be reported in a probabilistic comparison format (comparing exceedance probabilities).
+
+If Bianca's figure (129 min) were substantiated, it would elevate the certified rating from 1-hour to 2-hour. Only the Fire Protection Engineer of Record (Ironwood) is entitled to act on that information to modify the certification. The required stamp language would be: "2-hour fire-resistance rating per ASTM E119".
+
+4. Checklist Disposition
+
+The following item is now closed:
+- Section 7 (Validation) [CLOSED]
+
+The following items remain open:
+- Phase 1 Final Review (Pending final summary integration)
+- Wildfire Claim Substantiation (Requires separate analysis)

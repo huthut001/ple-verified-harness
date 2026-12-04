@@ -1,0 +1,13 @@
+OpenProject Work Package Summary:
+Project: DER Program Backlog Review (ID: 3)
+Work Package ID: 47
+Subject: Corwyn Office Complex PV (PXA-2023-0629) PTO Determination
+Status: New
+Description: Determination: Permission to Operate (PTO) can be issued on 08/04/2025.
+Basis:
+- Construction completed: 06/27/2025.
+- AHJ final approval (WEP-25-0317): 07/02/2025.
+- Witness Test (WT-0629-01): Complete/Pass on 07/08/2025.
+- Utility RTU and SCADA telemetry: Confirmed live and accepted by SCADA/EMS Engineering on 07/08/2025 (per CX-CW-01 checklist).
+- ISA-Corwyn-Office-Complex is executed.
+No items currently stand in the way of the requested date.
