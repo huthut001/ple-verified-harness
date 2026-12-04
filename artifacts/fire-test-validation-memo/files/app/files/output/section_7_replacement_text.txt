@@ -1,0 +1,26 @@
+7. Validation
+
+7.1 Governing Framework and Physical Reference
+Validation of the conjugate heat transfer modeling methodology is performed in accordance with ASME V&V 20-2009 (R2016) and firm procedure CFDME-QA-VAL-002 (rev 2). The physical benchmark of record is the certified ASTM E119 fire-endurance test conducted by Red Butte Fire & Materials Testing on September 24, 2025 (Report No. RBFMT-25-0918). The tested specimen was a 3.05 m × 3.05 m non-load-bearing double-wythe printed-concrete wall assembly conforming to geometry OAS-WUI-01_revC (two 50 mm siliceous concrete leaves, 205 mm open-air cavity, and 9-gauge / 3.8 mm galvanized steel continuous truss ties at 600 mm o.c. embedded 25 mm).
+
+Under ASTM E119, the fire endurance of a non-load-bearing partition is governed by the earlier of two unexposed-face thermal transmission criteria relative to the initial ambient temperature (T_amb = 21.0 °C): (1) average unexposed-face temperature rise ≤ 139.0 °C (limit 160.0 °C), and (2) single-point unexposed-face temperature rise ≤ 181.0 °C (limit 202.0 °C). In the physical test of record, single-point rise governed at 118 min at thermocouple TC-6 (positioned over a steel tie course), while the nine-thermocouple average rise reached 139.0 °C at 163 min. The certified experimental endurance of record is D = 118 min.
+
+7.2 Simulation Prediction of Record
+A companion conjugate simulation of the ASTM E119 furnace exposure was executed against the OAS-WUI-01_revC geometry using the firm's fireFoam / chtMultiRegion solver stack (E119_companion_sim_results.csv). Evaluating continuous crossing times via linear interpolation, the unexposed-face single-point temperature crosses the 202.0 °C limit at t = 130.94 min (131 min to the nearest whole minute), while the nine-point unexposed mean crosses the 160.0 °C limit at t = 176.10 min (176 min to the nearest whole minute). The single-point criterion occurs 45 min earlier and governs the simulation endurance. The governing simulation prediction is S = 131 min.
+
+7.3 ASME V&V 20 Validation Rollup
+Validation is evaluated via the comparison error E = S - D and combined validation uncertainty u_val per CFDME-QA-VAL-002 §3–§5:
+  • Simulation Prediction (S): 131 min (governing single-point crossing time, nearest whole minute)
+  • Certified Experimental Reference (D): 118 min (Red Butte Report RBFMT-25-0918 §5.3)
+  • Model Comparison Error (E = S - D): +13 min (simulation over-predicts endurance by 13 min; sign retained)
+  • Primary Acceptance Criterion (|E| ≤ 0.10 × D): 11.8 min. Comparison: |+13 min| = 13 min > 11.8 min (Primary Criterion FAILED)
+  • Combined Validation Uncertainty (u_val): ±9 min, formed by root-sum-square of numerical uncertainty (u_num = ±4 min), input parameter uncertainty (u_inp = ±6 min), and experimental measurement uncertainty (u_exp = ±5 min). Comparison: |E| = 13 min > 9 min (Secondary Uncertainty Floor FAILED)
+  • Maximum Compliant Prediction: S_max = 129.8 min (continuous) / 129 min (whole minute). The simulation prediction of 131 min exceeds this limit by 1.2 min.
+
+7.4 Diagnostic Findings and Validation Conclusion
+Because |E| exceeds both the 10% acceptance criterion (11.8 min) and the combined validation uncertainty (±9 min), the companion simulation does not validate under firm QA standards. The discrepancy is resolved as a systematic model error.
+
+Diagnostic analysis reveals that the time separation between single-point governance and average-rise endurance is identically 45 min in both the physical test (163 min - 118 min = 45 min) and the simulation (176 min - 131 min = 45 min). This confirms that the model captures the relative thermal bridging physics of the internal steel ties with exceptional structural fidelity. However, both thermal transmission thresholds are delayed in time by exactly +13 min, indicating that the effective bulk thermal diffusivity of the printed concrete is under-predicted in the numerical model.
+
+7.5 Scope Limitation: Wildfire Performance Claim
+Pursuant to CFDME-QA-VAL-002 §7, the ASTM E119 furnace exposure is a standardized, comparative post-flashover building compartment exposure and is not representative of an open-atmosphere, wind-driven wildland-urban interface (WUI) wildfire. ASTM E119 endurance is a comparative assembly rating, not a wildfire survival prediction; no algebraic manipulation of an E119 result yields a wildfire survival time. Validation of the wildfire simulation configuration against a wildfire-phase physical test is scheduled for the Red Butte confirmatory testing window on October 27, 2025.
